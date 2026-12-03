@@ -1,0 +1,76 @@
+/*
+Este codigo tiene como proposito testear las dos formas de controlar la velocidad de los motores por medio del CI puente
+Se uso un arduino UNO para el testeo
+*/
+
+int in1=6;
+int in2=9;
+int in3=10;
+int in4=11;
+int enb=A0;
+
+void setup() {
+  pinMode(in1,OUTPUT);
+  pinMode(in2,OUTPUT);   
+  pinMode(in3,OUTPUT);
+  pinMode(in4,OUTPUT);
+  pinMode(enb,OUTPUT);
+  Serial.begin(9600);
+  delay(200);
+}
+
+void loop() {
+  for(int i=1; i<=10; i++){
+    Serial.print("Loop 1: ");
+    Serial.println(i);
+    motorA(25*i);
+    motorB(25*i);
+    delay(1000);
+  }
+  motorA(0);
+  motorB(0);
+  Serial.println("---");
+  delay(5000);
+  Serial.println("---");
+  
+  for(int i=1; i<=10; i++){
+    Serial.print("Loop 2: ");
+    Serial.println(-i);
+    motorA(-25*i);
+    motorB(-25*i);
+    delay(1000);
+  }
+  motorA(0);
+  motorB(0);
+  Serial.println("---");
+  delay(5000);
+  Serial.println("---");
+}
+
+void motorA(double u){
+  if(u>0){
+    analogWrite(in1,u);
+    digitalWrite(in2,LOW);
+  } else if(u<0){
+    digitalWrite(in1,LOW);
+    analogWrite(in2,-u);
+  }else{
+    digitalWrite(in1,LOW);
+    digitalWrite(in2,LOW);
+  }
+}
+
+
+void motorB(double u){
+  if(u>0){
+    digitalWrite(in3,HIGH);
+    digitalWrite(in4,LOW);
+  } else if(u<0){
+    digitalWrite(in3,LOW);
+    analogWrite(in4,HIGH);
+  }else{
+    digitalWrite(in3,LOW);
+    digitalWrite(in4,LOW);
+  }
+  analogWrite(enb,abs(u));
+}
